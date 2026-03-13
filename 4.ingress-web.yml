@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: myingress
+  namespace: delivery
+  # 경로를 새롭게 만들어준다. /member -> /변경하여 service 연결
+  #annotations:
+   # nginx.ingress.kubernetes.io/rewrite-target: / #경로를 다시 써주는 기능
+spec:
+  ingressClassName: nginx
+  rules:
+  #- host: <Host>
+  - http:
+      paths:
+      - pathType: Prefix
+        path: / # 해당하는 서비스 연결
+        backend:
+          service:
+            name: front-svc
+            port: 
+              number: 10000 #service 포트 노출
